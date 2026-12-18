@@ -1,0 +1,37 @@
+# Same topic, different deliverables. "none" means no research skill is needed.
+- id: talk-from-paper
+  prompt: 这篇关于风速反演的论文要做四分钟组会报告。按听众能听懂的顺序安排每页的标题和配图。
+  expected: slide-storyteller
+- id: concept-question
+  prompt: Explain in two sentences what an inverse problem is.
+  expected: none
+- id: call-from-paper
+  prompt: 把风速反演论文的后续设想写成青年基金申请书的研究内容与考核指标，遵守指南的两年期限。
+  expected: proposal-master
+- id: student-feedback
+  prompt: My student sent a manuscript on wind retrieval. Write feedback on whether the figures justify the main claim and whether the draft is ready to submit.
+  expected: paper-master
+- id: idea-from-paper
+  prompt: 读完一篇风速反演论文，我想试着引入稀疏气压观测。这个方向值得做吗？先设计一个能证伪收益的最小实验。
+  expected: research-architect
+- id: plot-code
+  prompt: 我的论文图用 matplotlib 画，怎么用 Python 把横坐标改成对数刻度？只给一行代码。
+  expected: none
+- id: final-report
+  prompt: 审稿第二轮，作者已经修复大部分问题。帮我起草一段英文复审意见。
+  expected: paper-master
+- id: talk-from-call
+  prompt: Turn the attached grant application into a 90-second spoken pitch to a nontechnical panel.
+  expected: slide-storyteller
+- id: research-plan
+  prompt: I have three years to investigate when sensor placement makes a PDE inverse problem identifiable. Help me split the direction into testable studies for a PhD student.
+  expected: research-architect
+- id: deck-software
+  prompt: PowerPoint 里哪个菜单可以把演示文稿导出为 PDF？
+  expected: none
+- id: funding-review
+  prompt: Act as a funding reviewer. Which dependencies in this proposal's technical route threaten the promised demonstration?
+  expected: proposal-master
+- id: ordinary-edit
+  prompt: 帮我把组会临时改到周五的通知写得客气一些。
+  expected: none

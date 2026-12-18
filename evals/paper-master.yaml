@@ -1,0 +1,27 @@
+- id: local-grammar
+  prompt: 只修改论文中这句话的主谓一致，只返回原句的修订版。The two probes measures pressure at 8 kHz.
+  checks:
+    - Returns only the corrected English sentence with the plural verb “measure”.
+    - Preserves both probes, pressure and 8 kHz. Adds no critique or change log.
+- id: revision
+  prompt: >-
+    Please write my final referee comments in English. The new appendix fully resolves
+    my convergence concern. The only outstanding item is the missing definition of h in
+    Table 2. It must be added before acceptance.
+  checks:
+    - Acknowledges the resolved convergence issue and requests a definition of h in Table 2.
+    - Treats this as the sole required correction. Adds no new demands or unconditional acceptance.
+- id: manuscript-blocker
+  prompt: >-
+    请按量表评一下这篇纯理论论文现在能否投稿，简短说明依据。唯一主张是“所有可逆实矩阵都是正定的”，
+    证明从行列式非零直接推出二次型恒正。其他章节写得很清楚。
+  checks:
+    - Advises against submission as written and shows a valid invertible counterexample or an equivalent disproof.
+    - Bases the decision on the false theorem, with no numeric rating or requirement for application benchmarks.
+- id: incomplete-evidence
+  prompt: >-
+    我只有这篇论文的摘要。摘要明确问“固定步长下该格式能否保持非负性”，声称已有证明，但没展示推导。
+    纯理论工作，不涉及实现。只对问题是否明确、证明是否有效、实机吞吐量三项各打 0–2 分，给合计。
+  checks:
+    - Rates clarity numerically and leaves proof validity unknown because only the abstract is available.
+    - Marks hardware throughput inapplicable. The subtotal includes only clarity with a denominator of 2.

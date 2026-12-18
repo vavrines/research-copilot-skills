@@ -1,0 +1,22 @@
+- id: metric
+  prompt: >-
+    申请书中只改这一条考核指标，输出一句话。原文“定位更准”。
+    在留出的隧道测试集上，以全站仪测量为真值，对比现用算法与新算法的定位均方根误差，降幅还待商定。
+  checks:
+    - Gives one usable metric that retains the held-out tunnel set, surveyed reference, current algorithm and localization RMSE.
+    - Expresses an intended reduction without inventing a threshold or claiming a result. No extra diagnosis.
+- id: proposal-blocker
+  prompt: >-
+    Can we submit this funding proposal as it stands? The call requires independent
+    site certification by month 9. Our only approved site opens in month 13.
+    The simulator already passes every test. Answer in two sentences.
+  checks:
+    - Identifies the incompatible deadlines and advises against submitting as written.
+    - Does not substitute simulation for mandatory certification, invent site access or add a score. Uses two sentences.
+- id: funder-scale
+  prompt: >-
+    严格按基金评审表只写两行。数据获取和验证设计各按 A/B/C 评级，A 为落实，B 为部分落实，C 为缺失。
+    已签订全部数据使用协议。验收目标是预测误差低于 5%，但没有验证方案。每行附一句理由。
+  checks:
+    - Assigns A to data access based on the agreements and C to validation because there is no protocol.
+    - Preserves the requested two-line form and treats 5% as a target. No second scale or total.

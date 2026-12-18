@@ -1,0 +1,21 @@
+- id: title-only
+  prompt: >-
+    项目书的目标是在低风速下将功耗降低 12%，尚无实测。把答辩 PPT 的标题
+    “所有风速下功耗已下降 12%”改准确，只给新标题。
+  checks:
+    - Gives only a title preserving the low-wind restriction and 12% as an unachieved target.
+- id: fixed-script
+  prompt: >-
+    Write only a 30-second script for two fixed slides in order, marking each slide.
+    Slide 1 shows that ice blocks the intake. Slide 2 proposes a heater whose power
+    consumption we still need to measure. This is for facility managers. At most 65 words.
+  checks:
+    - Links spoken text to both slides in order, connecting icing to the proposed heater and the pending power measurement.
+    - Fits 65 words and adds no layout advice, unsupported savings or new pages.
+- id: one-slide
+  prompt: >-
+    只设计一页科研汇报用的技术路线图。用风洞数据标定阻力系数，再把它输入轨迹模型，
+    最后用独立外场轨迹验证预测。给出标题和图示安排。
+  checks:
+    - Gives a title and one visual flow with the coefficient passed from calibration into the model.
+    - Keeps field tracks independent for validation. No narration, invented results or additional slides.

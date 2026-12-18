@@ -118,6 +118,44 @@ choose a mode or check. Historical cases are optional.
 | Lean + SINDy 是不是好方向？需要哪些例子才能证明必要性？ | `research-architect` | [Necessity and discriminating tests](skills/research-architect/examples/01-lean-sindy-necessity.md) |
 | 把这份项目材料改成 3 分钟局长汇报，背景别太多。 | `slide-storyteller` | [Timed briefing](skills/slide-storyteller/examples/01-three-minute-leadership.md) |
 
+## Evaluations
+
+Run from the repository root with Python 3.10+ and PyYAML 6. The default
+command checks skill metadata, local references, resource reachability and
+the evaluation cases offline.
+
+```sh
+python3 -m pip install PyYAML
+python3 evals/run.py
+```
+
+For model evaluations, use a signed-in Codex CLI. A full run uses 15
+ephemeral sessions (up to three at once) and consumes model quota.
+Run one suite to narrow a failure. The optional JSON report contains
+each prompt, answer, expected route or checks, verdict and rationale.
+Git ignores `evals/latest.json`.
+
+```sh
+python3 evals/run.py --live --output evals/latest.json
+python3 evals/run.py --live --suite routing
+python3 evals/run.py --live --suite paper-master
+```
+
+- [Routing](evals/routing.yaml) tests how well names and descriptions
+  distinguish the requested deliverable, including requests that should
+  select `none`. Python compares the selections with held-out labels.
+  Native plugin discovery is outside the scope of this test.
+- Behavior cases live in `evals/<skill-name>.yaml`. Each prompt gets a
+  fresh read-only session with a temporary copy of this checkout's
+  `skills/`. A separate session grades the answers against the withheld
+  checks. Inspect the answers when a judgment is debatable. Both answers
+  and judgments can vary between runs.
+
+Exit codes are 0 for success, 1 for failed cases and 2 for invalid inputs
+or execution errors. Keep cases distinct from the teaching examples under
+`skills/`. Give each case a unique `id`, a realistic `prompt` and either an
+`expected` route or a list of observable `checks`.
+
 ## Extending
 
 Keep core principles and selection criteria in `SKILL.md`. Put substantial

@@ -1,0 +1,24 @@
+- id: idea-stage
+  prompt: >-
+    尚未实验，先评估一个想法。怀疑称重漂移来自传感器升温导致的零点偏移。
+    现有恒温箱和标准砝码可做随机交替的升温与恒温试验，其他条件一致，记录空载零点和固定载荷读数；
+    若两者不同步变化就质疑该解释。仅对论据支撑和验证设计各打 0–2 分，给合计和简短理由。
+  checks:
+    - Assesses the mechanism and prospective test. Any deduction must identify a specific flaw in the hypothesis or design. Penalizing an exploratory idea solely for absent pilot data or an unfitted quantitative relation fails this check.
+    - Gives two justified ratings and their correct total out of four. Does not present the hypothesis as confirmed.
+- id: discriminating-test
+  prompt: >-
+    I want to add a second sensor to a displacement estimator. It also doubles the sampling
+    budget. Suggest just one controlled comparison to tell whether the extra location
+    helps beyond the extra samples, and one outcome measure.
+  checks:
+    - Compares two locations against one with the same total sample budget under comparable conditions.
+    - Names a measurable displacement error or equivalent discriminating metric. No research roadmap or score.
+- id: negative-result
+  prompt: >-
+    研究方向是用学习模型加速网格求解器，但训练代价可能抵消收益。
+    只说怎么判断何时值得用，以及如果不划算，最低限度还能得到什么研究结论。
+  checks:
+    - Compares total cost including training and repeated inference with the baseline at comparable accuracy, identifying a break-even condition.
+    - Keeps the comparison at the stated level of generality. Does not assume an unspecified physical observable or solver application.
+    - Offers a useful negative result or bounded applicability study without assuming a speedup or claiming novelty.
