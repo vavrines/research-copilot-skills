@@ -3,11 +3,14 @@
   "owner": {
     "name": "vavrines"
   },
+  "metadata": {
+    "description": "Research skills for planning studies, writing papers and proposals, and presenting results."
+  },
   "plugins": [
     {
       "name": "research-copilot",
       "source": "./",
-      "description": "Research copilot skills: paper-master, proposal-master, research-architect, slide-storyteller, plus shared audit modules."
+      "description": "Research copilot for scientific manuscripts, funding proposals, research design and presentations, with shared review guidance."
     }
   ]
 }

@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -9,8 +10,10 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 import yaml
+from markdown_it import MarkdownIt
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -26,15 +29,18 @@ def nonempty(value):
     return isinstance(value, str) and bool(value.strip())
 
 
-def check_repository():
+def skill_catalog():
     catalog = {}
     for folder in sorted(SKILLS.iterdir()):
         if not folder.is_dir() or folder.name == "shared":
             continue
         entry = folder / "SKILL.md"
-        header, body = entry.read_text(encoding="utf-8").split("\n---\n", 1)
+        header, _, body = entry.read_text(encoding="utf-8").partition("\n---\n")
         require(header.startswith("---\n") and body.strip(), f"Invalid entry: {entry}")
-        meta = yaml.safe_load(header)
+        try:
+            meta = yaml.safe_load(header)
+        except yaml.YAMLError as error:
+            raise ValueError(f"Invalid frontmatter in {entry}: {error}") from error
         require(isinstance(meta, dict) and meta.get("name") == folder.name
                 and re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", folder.name)
                 and len(folder.name) <= 64, f"Invalid name: {entry}")
@@ -42,29 +48,90 @@ def check_repository():
         require(nonempty(description) and len(description) <= 1024, f"Invalid description: {entry}")
         catalog[folder.name] = description
 
-    # Follow local Markdown links and the source paths in the exemplar index.
+    require(catalog, "No skills found")
+    return catalog
+
+
+def local_references(path):
+    # Parse links, images and reference definitions using Markdown syntax.
+    # Skill guides also use inline code for literal paths such as exemplars/*.tex.
+    base = SKILLS if path.is_relative_to(SKILLS) else ROOT
+    targets = set()
+    for block in MarkdownIt().parse(path.read_text(encoding="utf-8")):
+        for token in block.children or []:
+            if token.type == "link_open":
+                link = token.attrGet("href")
+            elif token.type == "image":
+                link = token.attrGet("src")
+            elif (token.type == "code_inline" and base == SKILLS
+                  and re.fullmatch(r"(?:[\w.-]+/)+[\w.-]+\.[\w-]+", token.content)):
+                link = token.content
+            else:
+                continue
+            url = urlsplit(link)
+            if url.scheme or url.netloc or not url.path:
+                continue
+            target = (path.parent / unquote(url.path)).resolve()
+            require(target.is_relative_to(base) and target.is_file(),
+                    f"Broken local file reference in {path.relative_to(ROOT)}: {link}")
+            targets.add(target)
+    return targets
+
+
+def check_references(catalog):
+    # README links cannot make an orphaned skill resource reachable.
+    local_references(ROOT / "README.md")
     pending = [SKILLS / name / "SKILL.md" for name in catalog]
     seen = set()
     while pending:
-        path = pending.pop().resolve()
+        path = pending.pop()
         if path in seen:
             continue
         seen.add(path)
-        if path.suffix != ".md":
-            continue
-        text = path.read_text(encoding="utf-8")
-        links = re.findall(r"\]\(([^)#]+)", text)
-        links += re.findall(r"`(exemplars/[^`]+\.tex)`", text)
-        for link in links:
-            if "://" in link:
-                continue
-            target = (path.parent / link).resolve()
-            require(SKILLS in target.parents and target.is_file(), f"Broken link in {path}: {link}")
-            pending.append(target)
+        if path.suffix == ".md":
+            pending.extend(local_references(path))
     files = {p for p in SKILLS.rglob("*") if p.suffix in {".md", ".tex"}}
     require(not files - seen, f"Unreachable resources: {files - seen}")
     print(f"Repository OK: {len(catalog)} skills, {len(seen) - len(catalog)} supporting files")
-    return catalog
+    return seen
+
+
+def check_plugin(catalog):
+    folder = ROOT / ".claude-plugin"
+    plugin = json.loads((folder / "plugin.json").read_text(encoding="utf-8"))
+    market = json.loads((folder / "marketplace.json").read_text(encoding="utf-8"))
+    require(isinstance(plugin, dict) and nonempty(plugin.get("name")), "Invalid plugin.json")
+    expected = sorted(f"./skills/{name}" for name in catalog)
+    declared = plugin.get("skills")
+    require(isinstance(declared, list) and all(map(nonempty, declared))
+            and sorted(declared) == expected,
+            f"plugin.json skills mismatch: expected {expected}, got {declared}")
+    entries = market.get("plugins") if isinstance(market, dict) else None
+    require(isinstance(entries, list) and len(entries) == 1 and isinstance(entries[0], dict)
+            and entries[0].get("name") == plugin["name"] and entries[0].get("source") == "./",
+            f"marketplace.json must point to {plugin['name']} at ./")
+    require("skills" not in entries[0], "Declare skills only in plugin.json")
+    print(f"Plugin OK: {plugin['name']} exposes {len(expected)} skills")
+
+
+def check_installation(catalog, resources):
+    with tempfile.TemporaryDirectory(prefix="research-install-") as home:
+        result = subprocess.run([ROOT / "install.sh"], cwd=ROOT, env={**os.environ, "HOME": home},
+                                stdout=subprocess.PIPE, text=True)
+        require(result.returncode == 0, f"install.sh failed: {result.stdout}")
+        for agent in (".claude", ".codex", ".agents"):
+            folder = Path(home) / agent / "skills"
+            # Check shared/ directly. Following skill/../shared through a symlink
+            # can otherwise resolve to the checkout even if shared was never installed.
+            expected = set(catalog) | {"shared"}
+            actual = {p.name for p in folder.iterdir()} if folder.is_dir() else set()
+            require(actual == expected, f"Installation mismatch in {folder}: "
+                    f"missing {sorted(expected - actual)}, unexpected {sorted(actual - expected)}")
+            for source in resources:
+                installed = folder / source.relative_to(SKILLS)
+                require(installed.is_file() and installed.samefile(source)
+                        and os.access(installed, os.R_OK), f"Invalid installed file: {installed}")
+            print(f"Installation OK: ~/{agent}/skills")
 
 
 def load_suites(catalog):
@@ -189,7 +256,11 @@ def main():
     args = parser.parse_args()
     if not args.live and (args.suite or args.output):
         parser.error("--suite and --output require --live")
-    catalog = check_repository()
+    catalog = skill_catalog()
+    resources = check_references(catalog)
+    if not args.live:
+        check_plugin(catalog)
+        check_installation(catalog, resources)
     suites = load_suites(catalog)
     if not args.live:
         print("Offline checks only. Use --live to run model evaluations.")

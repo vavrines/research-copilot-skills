@@ -1,9 +1,15 @@
 {
   "name": "research-copilot",
   "version": "0.2.0",
-  "description": "Research copilot skills: manuscript development/review (paper-master), proposal development (proposal-master), research-direction design (research-architect), and scientific presentations (slide-storyteller), with shared audit modules.",
+  "description": "Research copilot for scientific manuscripts, funding proposals, research design and presentations, with shared review guidance.",
   "author": {
     "name": "vavrines"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "skills": [
+    "./skills/paper-master",
+    "./skills/proposal-master",
+    "./skills/research-architect",
+    "./skills/slide-storyteller"
+  ]
 }

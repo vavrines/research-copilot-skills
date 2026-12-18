@@ -118,16 +118,27 @@ choose a mode or check. Historical cases are optional.
 | Lean + SINDy 是不是好方向？需要哪些例子才能证明必要性？ | `research-architect` | [Necessity and discriminating tests](skills/research-architect/examples/01-lean-sindy-necessity.md) |
 | 把这份项目材料改成 3 分钟局长汇报，背景别太多。 | `slide-storyteller` | [Timed briefing](skills/slide-storyteller/examples/01-three-minute-leadership.md) |
 
-## Evaluations
+## Automated checks
 
-Run from the repository root with Python 3.10+ and PyYAML 6. The default
-command checks skill metadata, local references, resource reachability and
-the evaluation cases offline.
+The [Validate skills workflow](.github/workflows/validate.yml) runs on
+pushes and pull requests. It parses each skill's YAML frontmatter, checks
+the name against its directory, follows local Markdown links and skill
+resource paths, and checks the evaluation fixtures. It also compares the
+skill directories with the paths in [plugin.json](.claude-plugin/plugin.json)
+and verifies the marketplace entry.
+
+The installer runs under a temporary `HOME`. The checks verify that Claude
+Code, Codex and generic agents can read the installed skills and shared
+resources. CI needs no model credentials and makes no model calls.
+
+Run the same checks locally with Python 3.10+ from the repository root.
 
 ```sh
-python3 -m pip install PyYAML
+python3 -m pip install -r evals/requirements.txt
 python3 evals/run.py
 ```
+
+## Evaluations
 
 For model evaluations, use a signed-in Codex CLI. A full run uses 15
 ephemeral sessions (up to three at once) and consumes model quota.
