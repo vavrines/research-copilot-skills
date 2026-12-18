@@ -1,6 +1,13 @@
 ---
 name: paper-master
-description: Develop, diagnose, revise, or review scientific manuscripts. Use for paper story design, novelty/contribution assessment, section restructuring, title/abstract work, proof-to-claim checks, experiment design, reviewer reports, revision assessment, and journal-specific referee recommendations. Reviewer mode includes JCP, JFM, and CPC profiles. Triggers: academic writing, paper draft, manuscript review, revise draft, 论文写作, 论文修改, 审稿意见.
+description: >-
+  Develop, diagnose, revise, or review scientific manuscripts.
+  Use for paper story design, novelty/contribution assessment, section
+  restructuring, title/abstract work, proof-to-claim checks, experiment
+  design, reviewer reports, revision assessment, and journal-specific
+  referee recommendations. Reviewer mode includes JCP, JFM, and CPC profiles.
+  Triggers: academic writing, paper draft, manuscript review, revise draft,
+  论文写作, 论文修改, 审稿意见.
 ---
 
 # Paper Master
