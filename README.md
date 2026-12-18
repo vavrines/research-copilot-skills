@@ -98,8 +98,11 @@ Once installed, the skills trigger automatically on requests like:
 The [shared rubric](skills/shared/research-rubric.md) distinguishes whether
 an idea is worth testing, a proposal is feasible and worth funding, or a
 manuscript's claims are supported by completed work. Assessments are
-qualitative by default. Scores appear only on request or when a review form
-requires them. A decisive flaw takes precedence over the total.
+qualitative by default. The [scoring procedure](skills/shared/research-scoring.md)
+applies only on explicit request or when a review form requires scores.
+By default, totals exclude criteria that do not apply (N/A)
+or cannot be judged from the supplied evidence (Unknown). A decisive flaw
+takes precedence over the total.
 
 ### Choosing the scope
 
@@ -140,8 +143,9 @@ python3 evals/run.py
 
 ## Evaluations
 
-For model evaluations, use a signed-in Codex CLI. A full run uses 15
-ephemeral sessions (up to three at once) and consumes model quota.
+For model evaluations, use a signed-in Codex CLI. A full run uses one
+ephemeral session per behavior case plus one for routing and one for
+grading (up to three at once). These sessions consume model quota.
 Run one suite to narrow a failure. The optional JSON report contains
 each prompt, answer, expected route or checks, verdict and rationale.
 Git ignores `evals/latest.json`.

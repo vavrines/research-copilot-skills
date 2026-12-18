@@ -58,7 +58,11 @@ robustness and representative applications.
   [risk-reducer.md](../shared/risk-reducer.md).
 - For a requested readiness assessment, structured comparison or score,
   use the **Idea** criteria in [research-rubric.md](../shared/research-rubric.md)
-  to judge whether a first study is worth pursuing.
+  to judge whether a first study is worth pursuing. At this stage a plausible
+  mechanism with a falsifiable prediction can fully support a pilot. Ground
+  deductions in a specific weakness of the rationale or planned test. Prior
+  results are optional unless the assessment explicitly requires them.
+  For numerical scores, apply [research-scoring.md](../shared/research-scoring.md).
 
 ## Optional cases
 

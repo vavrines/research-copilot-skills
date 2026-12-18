@@ -1,10 +1,14 @@
 # Shared Research Rubric
 
-Use qualitative judgment by default. A request to assess against the rubric
-selects the criteria. Give numbers only if the user asks for scores or a
-review form requires them. Respect the user's requested scope.
-Apply any criteria, weights and scale specified by the user or required by
-the applicable review form. Use the defaults below only where needed.
+## Evaluation mode
+
+Use these criteria qualitatively by default. A request to evaluate or
+assess (评估、评价、评一下) asks for a judgment with reasons, even when
+it mentions a rubric. For a readiness question, state the decision and
+the evidence that determines it. Omit points and totals.
+
+Only for explicit scoring requests (打分、给分、按百分制评分) or a review
+form requiring points, read [numerical scoring](research-scoring.md).
 
 ## Choose the decision
 
@@ -38,28 +42,9 @@ Judge the contribution on its own terms. A physical discovery can be strong
 with an established method. A theorem may need a proof and checks on its
 assumptions without an application benchmark.
 
-## Decision and scoring
+## Decision
 
 Lead with any issue that changes the decision. Explain its consequence and
 what would resolve it. An infeasible required deliverable can block a proposal,
 and a counterexample to the central theorem can block publication regardless
 of strengths elsewhere. Distinguish a missing proof from a disproved claim.
-
-When scoring, justify each rating against the selected stage's criterion.
-Use the following scale unless another is specified.
-
-- **2** — The criterion is met for this decision.
-- **1** — Partly met, with a specific gap to close.
-- **0** — The criterion fails or a required element is demonstrably absent.
-- **N/A** — The criterion does not apply. Briefly explain why.
-- **Unknown** — The supplied material is insufficient to judge. Identify
-  what would settle it. An excerpt omitting a proof leaves its validity
-  unknown. A complete paper offering no support for a central theorem has
-  a support gap.
-
-For a requested total on the default scale, sum the ratings out of twice
-the number of rated dimensions. Exclude N/A and unknowns, disclose omissions
-and label partial totals. For example, five rated dimensions with one unknown
-give a subtotal out of 10. With no rated dimensions, give no total.
-Compare totals only for the same stage and rated criteria. Base the verdict
-on the evidence and any decisive flaw, never on a score threshold alone.

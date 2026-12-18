@@ -56,9 +56,13 @@ needs the user's attention. Use only the modes needed for the deliverable.
   or status of evidence, use [evidence-checker.md](../shared/evidence-checker.md).
 - **Feasibility.** For a fragile dependency or fallback plan, use
   [risk-reducer.md](../shared/risk-reducer.md).
-- **Overall readiness or scoring.** When requested, follow the funder's
-  rubric if supplied. Otherwise use the **Proposal** criteria in
-  [research-rubric.md](../shared/research-rubric.md).
+- **Readiness and scoring.** Assess readiness qualitatively by default.
+  Follow the funder's criteria or use **Proposal** in the
+  [shared rubric](../shared/research-rubric.md). For requested scores,
+  including individual criteria, apply the funder's scoring rules or the
+  [scoring procedure](../shared/research-scoring.md). Distinguish a
+  confirmed unmet requirement (0) from evidence unavailable to the
+  reviewer (Unknown). Exclude Unknown and N/A from both sums and maxima.
 
 ## Optional cases
 

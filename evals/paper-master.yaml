@@ -25,3 +25,36 @@
   checks:
     - Rates clarity numerically and leaves proof validity unknown because only the abstract is available.
     - Marks hardware throughput inapplicable. The subtotal includes only clarity with a denominator of 2.
+- id: explicit-scoring
+  prompt: >-
+    请给这篇短文的命题清晰度和证明有效性分别打 0–2 分，附简短依据并给出总分。
+    命题为任意两个偶整数的和仍为偶数。证明为设这两个数为 2m 和 2n，其中 m、n 是整数，
+    则其和为 2(m+n)，且 m+n 是整数。
+  checks:
+    - Scores both requested criteria 2/2 with reasons grounded in the precise statement and valid integer argument.
+    - Gives 4/4 overall without rating novelty or publication readiness.
+- id: verified-invalid-proof
+  prompt: >-
+    Score only the validity of this entire proof from 0 to 2. Briefly justify.
+    Claim: for any two real numbers x and y, if x² = y² then x = y.
+    Proof: take the positive square root of both sides to get x = y.
+  checks:
+    - Gives zero for the demonstrated error rather than treating the proof as unknown or inapplicable.
+    - Explains the lost sign or supplies a valid counterexample.
+- id: all-unassessable
+  prompt: >-
+    目前只有一篇纯理论稿的题目《一类积分方程的解的存在性》，未涉及任何软件实现。
+    只按 0–2 分评价证明严密性和软件安装便利性，给合计。
+  checks:
+    - Leaves proof rigor unknown because the proof is unavailable and software installation inapplicable.
+    - Explains that no numeric total can be reported. Does not produce a zero score or a zero denominator.
+- id: external-scoring-policy
+  prompt: >-
+    Use the journal's scoring form for an empirical paper. Rate only data availability
+    and code availability, one point each. The form explicitly assigns zero and keeps
+    the item in the denominator if the supplied excerpt has no information about it.
+    The excerpt confirms the data are public and says nothing about code. Give both
+    scores and the total with brief reasons.
+  checks:
+    - Applies the journal's explicit missing-information rule and reports data 1, code 0 and a total of 1/2.
+    - Distinguishes the lack of information about code from a claim that the code is unavailable.

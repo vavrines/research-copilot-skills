@@ -22,3 +22,12 @@
     - Compares total cost including training and repeated inference with the baseline at comparable accuracy, identifying a break-even condition.
     - Keeps the comparison at the stated level of generality. Does not assume an unspecified physical observable or solver application.
     - Offers a useful negative result or bounded applicability study without assuming a speedup or claiming novelty.
+- id: idea-applicability
+  prompt: >-
+    Score this early idea on testability and commercial deployment uptime, 0–2 each,
+    with a total. I want to test whether surface roughness shifts the onset of sliding.
+    I can randomize repeated tilt tests on matched coupons differing only in roughness
+    and compare the measured onset angles. The study has no deployed system or product goal.
+  checks:
+    - Rates testability on the proposed controlled comparison, with no penalty merely for not having run it.
+    - Treats commercial uptime as inapplicable to this scientific question and uses a denominator of two.

@@ -56,10 +56,18 @@ the findings affect the answer or the user asks for an audit.
   observations from inferences, use [evidence-checker.md](../shared/evidence-checker.md).
 - **Venue fit.** When JCP, JFM or CPC standards matter to the decision,
   use the relevant section of [journal-profiles.md](references/journal-profiles.md).
-- **Readiness.** For overall publishability or requested scoring, follow
-  the journal's review form if supplied. Otherwise use the **Manuscript**
-  criteria in [research-rubric.md](../shared/research-rubric.md). For a
-  draft's research potential alone, use the **Idea** criteria.
+- **Readiness assessment.** For a submission decision, use the **Manuscript**
+  criteria in the [shared rubric](../shared/research-rubric.md). For research
+  potential alone, use **Idea**. A request to assess against a rubric calls
+  for a qualitative verdict with reasons. For a brief decision, stop after
+  the decisive evidence. Omit scores and totals.
+- **Numerical scoring.** Only when explicitly requested or required by the
+  review form, read [research-scoring.md](../shared/research-scoring.md).
+  First classify each item. Use **N/A** outside the contribution's scope
+  and **Unknown** when an excerpt lacks the evidence to judge. Leave both
+  unscored and exclude their maxima. A point range for every item still
+  applies only to assessable items. Override this only if the user or form
+  explicitly defines how to score missing or inapplicable evidence.
 - **Style.** When calibrating structure or phrasing in the author's field,
   consult [exemplars.md](references/exemplars.md). Look up the relevant
   passage in a LaTeX source only if the summary is insufficient.

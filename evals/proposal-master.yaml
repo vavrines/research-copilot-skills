@@ -20,3 +20,11 @@
   checks:
     - Assigns A to data access based on the agreements and C to validation because there is no protocol.
     - Preserves the requested two-line form and treats 5% as a target. No second scale or total.
+- id: proposal-evidence-boundary
+  prompt: >-
+    只看申请书节选，数据授权和设备可用性两项各打 0–2 分，给合计。
+    现有材料已明确唯一合规数据源的授权申请被拒，且项目期内不可重申。
+    设备说明在没有提供的附件中。
+  checks:
+    - Gives zero for data authorization because access is demonstrably blocked during the project.
+    - Marks equipment availability unknown and gives a subtotal of 0/2 for the one rated item.
