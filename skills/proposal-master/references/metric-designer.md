@@ -4,7 +4,7 @@ Purpose: convert broad research goals into metrics that are meaningful, measurab
 
 ## Metric construction
 
-For each objective define:
+For each metric being designed, establish the following elements.
 
 `quantity + evaluation domain + baseline/reference + target + measurement method + validation setting`
 
@@ -19,6 +19,9 @@ Example pattern:
 - Avoids measuring a proxy when the true target is accessible.
 - Does not imply unsupported scope.
 - Contains enough detail to prevent post-hoc reinterpretation.
+- Distinguishes numerical benchmarking, experimental verification and
+  system demonstration. Only present targets intended for formal assessment
+  as commitments. Mark missing values for confirmation.
 
 ## Common failure modes
 
@@ -30,4 +33,6 @@ Example pattern:
 
 ## Output
 
-For each metric provide: original wording, risk, revised metric, verification route.
+For an audit, compare the original wording, risk, revised metric and
+verification route. For a wording request, give the metric in the requested
+form, retaining any unknowns as explicit placeholders.

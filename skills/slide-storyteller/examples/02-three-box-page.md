@@ -26,7 +26,7 @@ If the page is visually empty, replace abstract boxes with a real experiment/sim
 - Three revised box headings and contents.
 - Arrows/data flow.
 - Recommended image/plot for each region.
-- 45–60 second narration.
+- If requested, narration that fits the time allocated to this page.
 
 ## Failure to avoid
 - Three equal boxes with nearly identical nouns and no input/output relationship.

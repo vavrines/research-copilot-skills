@@ -1,6 +1,7 @@
 # Closure Checker
 
-Purpose: test whether a proposal, paper, or presentation forms a complete logic chain.
+Use this check to locate missing links between scientific goals, planned
+work and evidence in a proposal or presentation.
 
 ## Canonical chain
 
@@ -8,9 +9,10 @@ Purpose: test whether a proposal, paper, or presentation forms a complete logic 
 
 ## Procedure
 
-1. Extract each node in one sentence.
-2. Build a mapping table; do not infer missing links silently.
-3. Mark every orphan node:
+1. Select the links relevant to the requested scope. A single slide may
+   cover only the transition from one task to the next.
+2. Trace the links internally. Flag gaps instead of silently filling them.
+3. Look for disconnected elements.
    - objective with no research task;
    - task with no objective;
    - metric not tied to a task;
@@ -29,10 +31,8 @@ Ask:
 - Does every stated bottleneck appear again in either the objective or validation plan?
 - Is any deliverable included only because the template expects it?
 
-## Output
+## Reporting
 
-Return:
-1. closure diagnosis;
-2. mapping table;
-3. 1–3 highest-impact repairs;
-4. revised wording only after structural repair.
+For a diagnosis, identify the broken links and prioritize repairs. Include
+a mapping table when requested or when it makes multiple dependencies easier
+to follow. For a rewrite, apply the repair in the requested text or slides.

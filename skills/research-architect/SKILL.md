@@ -5,79 +5,67 @@ description: Turn an early scientific idea, method combination, or research dire
 
 # Research Architect
 
-Convert interesting combinations into necessary, testable scientific questions.
+## Core principles
 
-## Core principle
+- Identify the failure, ambiguity or missing capability that makes a new
+  approach worth testing. A combination of methods alone establishes no novelty.
+- Separate the proposed mechanism from demonstrated results. When judging
+  novelty, check the current literature against domain knowledge, identify
+  the closest alternatives and state any uncertainty if verification is limited.
+- Frame the question so that either success or failure would be informative.
 
-A new combination is not yet a research contribution. The key question is:
-> What failure, ambiguity, or missing capability makes this new idea necessary, and what experiment would clearly demonstrate that necessity?
+## Choose the requested work
 
-## Workflow
+- **Quick assessment.** Give a verdict, the decisive reason and, if useful,
+  the smallest test that could change the verdict. Keep a narrow question
+  about one hypothesis, baseline or experiment at that level.
+- **Research design.** For a full study, connect the scientific question,
+  hypothesis and intended contribution to a method, credible comparisons,
+  discriminating tests and a minimum publishable result. Identify what could
+  still be learned if the hypothesis fails.
+- **Program planning.** When asked about scale or sequencing, decide whether
+  the work suits a single paper, student project, paper series or proposal.
+  One possible progression is controlled demonstration → scalable method →
+  representative application. Keep stages independently valuable where feasible.
 
-1. **Normalize the idea.** Express it as `existing capability A + new mechanism/tool B + target problem C`.
-2. **Map the existing solution space.** Identify what standard physics/numerics/statistics/ML can already do and where they fail.
-3. **Find the necessity gap.** Seek a failure mode, identifiability issue, structural constraint, multiscale barrier, uncertainty problem, or cost barrier that is intrinsic rather than cosmetic.
-4. **Form the scientific question.** Phrase it so that both success and failure would be informative.
-5. **State the central hypothesis.** Make the mechanism explicit: why should the proposed idea outperform or reveal something new?
-6. **Choose the research contribution type.** Theory / numerical method / learning method / scientific discovery / data infrastructure / integrated capability. Avoid mixing all types unless necessary.
-7. **Design killer examples.** Build 2–4 cases where competing methods are expected to fail for different reasons and the new method has a principled advantage.
-8. **Choose baselines.** Include the strongest credible baseline, not only the easiest one to beat.
-9. **Build an evidence ladder.** canonical → discriminating → robustness → representative application.
-10. **Assess risk.** Use `../shared/risk-reducer.md` and identify a minimum publishable result even if the ambitious branch fails.
-11. **Assess venue/project shape.** Decide whether the idea is better as one paper, a paper sequence, a student project, or a proposal theme.
-12. **Score readiness.** Use `../shared/research-rubric.md`.
+## Conditional guidance
 
-## Necessity tests
+### Testing necessity
 
-An idea is weak if:
-- the new component is added only because it is fashionable;
-- the same improvement could likely come from better tuning/data/resolution;
-- the baseline is artificially weak;
-- the claimed physical constraint can already be imposed directly at lower cost;
-- the paper can only show average error improvements, not a qualitative capability difference.
+For a proposed combination, identify what the existing approach can already
+do, what the new component adds and where the difference would matter.
+Consider better tuning, extra data, finer resolution or directly imposed
+constraints as simpler alternatives.
 
-An idea becomes stronger when:
-- there is a known non-identifiability or extrapolation failure;
-- formal/physical constraints eliminate plausible-but-wrong solutions;
-- uncertainty quantification changes a decision, not just adds error bars;
-- multiscale information is unavailable to the coarse model but can be injected sparsely;
-- the new method restores a conservation, symmetry, causality, or admissibility property that standard fitting violates.
+Look for concrete gains such as eliminating physically inadmissible models
+under non-identifiability, restoring conservation or symmetry, resolving
+extrapolation failure, transferring missing multiscale information or using
+uncertainty to change a decision. For a cost or accuracy claim, compare at
+matched resources or matched error.
 
-## Killer-example design
+### Designing a discriminating experiment
 
-For each example specify:
-1. what the standard method predicts;
-2. why it should fail;
-3. what the proposed method uses that the baseline lacks;
-4. a measurable success criterion;
-5. a negative-control case where both methods should work.
+For a requested killer example, predict how the strongest credible baseline
+should behave, why it might fail, what the proposed method adds and how to
+measure success. Include a negative control where both methods should work
+when it helps isolate the mechanism. Add cases only for distinct uncertainties
+or failure modes. For a broader validation plan, consider canonical checks,
+robustness and representative applications.
 
-Prefer a few high-information examples over a large benchmark zoo.
+### Feasibility and comparison
 
-## Research-program decomposition
+- For a risky dependency, scope reduction or a fallback study, consult
+  [risk-reducer.md](../shared/risk-reducer.md).
+- For a requested readiness assessment, structured comparison or score,
+  consult [research-rubric.md](../shared/research-rubric.md). Distinguish
+  planned validation from completed evidence.
 
-For a multi-year direction, split into:
-- **P1 — principle:** establish the core mechanism on controlled problems;
-- **P2 — method:** develop scalable/general formulation;
-- **P3 — application:** demonstrate value in the target scientific regime.
+## Optional cases
 
-Each stage should be independently publishable where possible.
+When a judgment would benefit from precedent, apply
+[few-shot-policy.md](../shared/few-shot-policy.md) and select by issue.
 
-## Output contracts
-
-### “Is this a good idea?”
-Return: verdict, real novelty, why it may fail, necessity gap, 2–4 decisive experiments, minimum paper, longer-term extension.
-
-### New research direction
-Return: scientific question, hypothesis, contribution, method skeleton, baselines, killer examples, risks/fallbacks, likely paper/proposal structure.
-
-## Few-shot examples
-
-Use `../shared/few-shot-policy.md` before transferring patterns from examples. Relevant cases:
-- `examples/01-lean-sindy-necessity.md`
-- `examples/02-uq-sindy-rl.md`
-- `examples/03-agent-scientific-computing.md`
-- `examples/04-gsi-multiscale-program.md`
-
-Examples are primarily necessity-gap and killer-example patterns. They do not establish current novelty; verify the present literature when novelty depends on it.
-
+- [Necessity of formal constraints](examples/01-lean-sindy-necessity.md)
+- [Uncertainty that changes a decision](examples/02-uq-sindy-rl.md)
+- [Long-horizon scientific computing](examples/03-agent-scientific-computing.md)
+- [Multiscale program design](examples/04-gsi-multiscale-program.md)

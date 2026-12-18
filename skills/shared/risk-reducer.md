@@ -11,7 +11,8 @@ Purpose: reduce execution risk without hollowing out the scientific contribution
    - engineering risk — integration may fail;
    - schedule risk — too many coupled tasks;
    - evidence risk — cannot produce convincing validation.
-4. Construct three routes:
+4. Choose the options that address the dependency. A focused risk question
+   may need only a fallback.
    - **Core route**: minimum study that can prove the central claim.
    - **Enhanced route**: adds scope or realism if core succeeds.
    - **Fallback route**: preserves a publishable/deliverable result if a dependency fails.
@@ -21,6 +22,6 @@ Purpose: reduce execution risk without hollowing out the scientific contribution
 
 - Replace “fully autonomous” with “decision-support + human confirmation” when autonomy is not the research question.
 - Replace new software platforms with reusable computational modules when software delivery is not central.
-- Replace many weak examples with 2–4 discriminating cases.
+- Prefer cases that distinguish competing explanations. Drop redundant tests.
 - Replace cross-domain generality claims with a defined regime ladder.
 - Do not add machine learning unless it resolves a named bottleneck.

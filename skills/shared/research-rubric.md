@@ -1,8 +1,9 @@
 # Shared Research Rubric
 
-Use this rubric when a task asks for diagnosis, comparison, prioritization, or red-team assessment.
-
-Score each axis 0–2 unless a different scale is requested.
+For an overall readiness judgment or structured comparison, use the
+relevant dimensions qualitatively. Report the issues affecting the decision.
+Score only when requested or required by the review format. In that case,
+use 0–2 per axis unless a different scale is specified.
 
 1. **Question clarity**
    - 0: broad topic or capability statement.
@@ -34,7 +35,7 @@ Score each axis 0–2 unless a different scale is requested.
    - 1: mostly aligned with gaps.
    - 2: explicit one-to-one or many-to-one closure and feasible verification path.
 
-### Interpretation
+### Interpretation for a complete six-axis score on the default scale
 - 10–12: strong core; focus on execution and presentation.
 - 7–9: viable but needs one or two structural repairs.
 - 4–6: interesting direction but not yet a convincing paper/proposal.

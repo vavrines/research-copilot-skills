@@ -19,16 +19,13 @@ covering the recurring writing-and-judgment workflows of a researcher's life:
 4. **slide-storyteller** — turn proposals, papers, and plans into page-level
    presentation narratives and timed scripts.
 
-Shared audit modules live in `skills/shared/` (closure-checker,
-claim-auditor, evidence-checker, metric-designer, risk-reducer, compression,
-research-rubric, few-shot policy). Each level-1 skill ships historical-style
-few-shot examples under `examples/` that encode judgment patterns — guides,
-not templates.
+Each skill starts with the requested deliverable. Local edits stay local.
+For substantive work, the entry point selects the relevant workflow and
+checks. Review findings, scores and extra deliverables depend on the request.
 
-Core stance across all skills: optimize for scientific defensibility, not
-rhetorical polish; fix structure before wording; establish novelty from
-world knowledge plus active literature search, never assume it; never
-fabricate citations or results.
+Preserve scientific meaning, distinguish targets from results and never
+fabricate citations or evidence. When assessing novelty, combine domain
+knowledge with an active literature search and report remaining uncertainty.
 
 ## Layout
 
@@ -37,11 +34,11 @@ skills/
 ├── paper-master/
 │   ├── SKILL.md
 │   ├── examples/             # few-shot judgment cases
-│   └── references/           # exemplar papers (LaTeX sources) as baseline
-├── proposal-master/          # SKILL.md + examples/
+│   └── references/           # modes, journal profiles and exemplar papers
+├── proposal-master/          # SKILL.md + examples/ + references/metric-designer.md
 ├── research-architect/       # SKILL.md + examples/
-├── slide-storyteller/        # SKILL.md + examples/
-└── shared/                   # audit modules referenced as ../shared/*.md
+├── slide-storyteller/        # SKILL.md + examples/ + references/compression.md
+└── shared/                   # cross-skill guidance referenced as ../shared/*.md
 ```
 
 ## Install
@@ -96,11 +93,31 @@ Once installed, the skills trigger automatically on requests like:
 - "use research-architect to check whether this combination is necessary"
 - "turn this proposal into a 3-minute leadership briefing"
 
+### Choosing the scope
+
+Choose the skill by the work requested, even when the same source material
+could support several deliverables. The examples below illustrate how to
+choose a mode or check. Historical cases are optional.
+
+| Request | Skill | Relevant guidance |
+| --- | --- | --- |
+| 这份指南我想报青年科学家，研究内容怎么设计？ | `proposal-master` | Architect |
+| 现在这个本子偏能力建设，科学问题不够深。 | `proposal-master` | Diagnose · [Scientific depth](skills/proposal-master/examples/01-scientific-depth-vs-capability.md) |
+| 指标太泛，哪些数字能放到考核页？ | `proposal-master` | [Metric design](skills/proposal-master/references/metric-designer.md) · [Baselines](skills/proposal-master/examples/03-metric-baseline-closure.md) |
+| 这篇稿子值不值得投 JCP？ | `paper-master` | Reviewer · [Journal profiles](skills/paper-master/references/journal-profiles.md) |
+| 证明是否真的支撑 superiority claim？ | `paper-master` | [Proof scope](skills/paper-master/examples/02-proof-to-claim-audit.md) |
+| 二审只剩两个问题，帮我写最终审稿意见。 | `paper-master` | Revision · [Final-round review](skills/paper-master/examples/03-final-round-review.md) |
+| Lean + SINDy 是不是好方向？需要哪些例子才能证明必要性？ | `research-architect` | [Necessity and discriminating tests](skills/research-architect/examples/01-lean-sindy-necessity.md) |
+| 把这份项目材料改成 3 分钟局长汇报，背景别太多。 | `slide-storyteller` | [Timed briefing](skills/slide-storyteller/examples/01-three-minute-leadership.md) |
+
 ## Extending
 
-When recurring needs show up in practice, add short notes to the relevant
-skill file or `shared/` module, or a new few-shot example under the skill's
-`examples/` (follow `shared/few-shot-policy.md`).
+Keep core principles and selection criteria in `SKILL.md`. Put substantial
+mode-specific guidance in the owning skill's `references/`. Use `skills/shared/`
+for checks that multiple skills use, such as claim strength, evidence status,
+closure, risk and readiness. Link each resource where the decision to read it
+arises. Add judgment cases under the relevant skill's `examples/` following
+the [few-shot policy](skills/shared/few-shot-policy.md).
 
 ## License
 

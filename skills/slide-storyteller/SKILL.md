@@ -5,74 +5,66 @@ description: Convert scientific proposals, papers, and research plans into persu
 
 # Slide Storyteller
 
-Design scientific presentations around audience decisions and page-level messages, not around document section headings.
+## Core principles
 
-## Workflow
+- Design around what the audience needs to understand, decide or remember.
+  Respect the requested scope, language, duration and any fixed page order.
+- Keep claims, terminology and numbers faithful to the supplied material.
+  Preserve uncertainty and the distinction between targets and results.
+- Give each page a dominant message. Use the title to state a conclusion
+  when the evidence supports it.
 
-1. **Define audience and decision.** What must the audience understand, believe, approve, or remember?
-2. **Set the narrative spine.** Usually: need/context → bottleneck → scientific question → idea → research contents/method → evidence/foundation → targets/outcomes → close.
-3. **Allocate time before pages.** Reserve more time for the idea, evidence, and research plan than for generic background.
-4. **Assign one message per page.** Write each slide title as a conclusion whenever possible.
-5. **Map evidence to message.** Every figure, equation, schematic, and number must support the title claim.
-6. **Remove duplication.** If two boxes or slides make the same point, merge or give them distinct roles.
-7. **Design visual hierarchy.** Prefer a scientific image/data plot + compact mechanism diagram over empty decorative boxes.
-8. **Check proposal/paper consistency.** Slides may compress but should not introduce unsupported metrics or claims.
-9. **Apply claim/evidence audit.** Use `../shared/claim-auditor.md` and `../shared/evidence-checker.md`.
-10. **Write timed script.** Use `../shared/compression.md`; include transitions so the spoken logic matches page changes.
+## Choose the requested work
 
-## Audience profiles
+- **Local edit.** For a title, caption or transition, return that element
+  in the requested form. Leave the rest of the slide or talk intact.
+- **One slide.** For a redesign, propose a title, content layout and visual
+  that support the message. Let the argument determine the number of blocks.
+  Include narration only when requested.
+- **Deck design.** For a full presentation, establish the story and allocate
+  time before choosing pages. Give each page a role, message and supporting
+  visual or evidence. A page-by-page table can make the sequence easy to review.
+- **Timed script.** Deliver spoken text within the time budget. When slides
+  are supplied, link the script to their order. Explain causal links and
+  use transitions to carry the audience between pages. For a script-only
+  request, preserve the deck and skip a separate redesign.
 
-### Expert panel
-Emphasize scientific gap, method, discriminating evidence, limitations, and technical credibility.
+## Conditional guidance
 
-### Funding/program leadership
-Emphasize why-now, strategic relevance, core scientific bottleneck, team/platform advantage, feasible route, and measurable outcome. Avoid turning the talk into pure capability construction.
+### Audience and timing
 
-### Broad interdisciplinary audience
-Reduce notation; preserve mechanism and evidence. Use analogies only when they remain scientifically accurate.
+For experts, emphasize the scientific gap, discriminating evidence and
+limitations. For leadership, explain urgency, the scientific work, why the
+team can deliver and the measurable outcome. For an interdisciplinary
+audience, reduce notation while preserving the mechanism.
 
-## Time profiles
+When planning from scratch, a short briefing might move from need to
+bottleneck, idea and outcome. A longer talk can add methods, evidence,
+technical risks and validation. For time allocation or shortening material,
+consult [compression.md](references/compression.md).
 
-- **3 min:** 4–6 slides. Need → bottleneck → idea/3 tasks → outcome.
-- **5 min:** 6–9 slides. Add foundation and one route/metric slide.
-- **10 min:** 10–15 slides. Add evidence, method detail, innovation, risk.
-- **20–25 min:** 18–30 slides depending on density; allow technical examples and transitions.
+### Page design and checks
 
-These are defaults, not quotas.
+- For a research-content page, distinguish the scientific role of each
+  task. For a technical route, show dependencies and where key unknowns
+  such as inflow conditions are determined. Use a plot, image or mechanism
+  diagram when it conveys more than repeated boxes.
+- When checking whether objectives, methods and promised outcomes connect
+  across pages, use [closure-checker.md](../shared/closure-checker.md).
+- When a headline overstates the underlying finding, use
+  [claim-auditor.md](../shared/claim-auditor.md). To check a number's
+  source or distinguish targets from results, use
+  [evidence-checker.md](../shared/evidence-checker.md).
 
-## Page architecture rules
+Keep these checks internal unless the user requests a critique or a material
+discrepancy needs to be flagged.
 
-- One page = one dominant question/message.
-- Three research contents should normally have three clearly differentiated roles rather than three stylistic variants of the same box.
-- If a key physical quantity/condition must be determined (e.g., inflow state, boundary parameter, latent variable), show explicitly where it enters the workflow.
-- A technical route should show flow/dependency; a research-content slide should show scientific decomposition. Do not use the same diagram for both unless it truly serves both functions.
-- Use numbers only when they are defensible and intended for assessment.
+## Optional cases
 
-## Script rules
+When a judgment would benefit from precedent, apply
+[few-shot-policy.md](../shared/few-shot-policy.md) and select by issue.
 
-- Spoken text should explain causality that the slide cannot show, not read the slide verbatim.
-- Use explicit transitions: “The previous page shows X; therefore the remaining question is Y.”
-- For leadership briefings, explain the research content at least once; do not spend the entire talk on background and significance.
-- Keep technical terminology stable across slides and script.
-
-## Output contracts
-
-### Slide redesign
-Return: overall story, page-by-page table with title/message/visual/content, then optional script.
-
-### One-slide request
-Return: page title, 3-part content structure, recommended visual(s), bottom-line sentence, and 45–90 second narration.
-
-### Timed script
-Return page-linked spoken text with approximate emphasis allocation; preserve the deck's logic rather than inventing new content.
-
-## Few-shot examples
-
-Use `../shared/few-shot-policy.md` before transferring patterns from examples. Relevant cases:
-- `examples/01-three-minute-leadership.md`
-- `examples/02-three-box-page.md`
-- `examples/03-long-talk-script.md`
-- `examples/04-scientific-depth-restructure.md`
-
-Examples guide narrative allocation, page roles, and compression. Current deck order, audience, duration, and approved metrics take precedence.
-
+- [Short leadership briefing](examples/01-three-minute-leadership.md)
+- [Overlapping boxes on one slide](examples/02-three-box-page.md)
+- [Long page-linked script](examples/03-long-talk-script.md)
+- [Scientific depth in a project deck](examples/04-scientific-depth-restructure.md)
