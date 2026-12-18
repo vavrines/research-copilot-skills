@@ -57,8 +57,8 @@ robustness and representative applications.
 - For a risky dependency, scope reduction or a fallback study, consult
   [risk-reducer.md](../shared/risk-reducer.md).
 - For a requested readiness assessment, structured comparison or score,
-  consult [research-rubric.md](../shared/research-rubric.md). Distinguish
-  planned validation from completed evidence.
+  use the **Idea** criteria in [research-rubric.md](../shared/research-rubric.md)
+  to judge whether a first study is worth pursuing.
 
 ## Optional cases
 

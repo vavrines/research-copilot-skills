@@ -56,8 +56,9 @@ needs the user's attention. Use only the modes needed for the deliverable.
   or status of evidence, use [evidence-checker.md](../shared/evidence-checker.md).
 - **Feasibility.** For a fragile dependency or fallback plan, use
   [risk-reducer.md](../shared/risk-reducer.md).
-- **Overall readiness or scoring.** When requested and no funder rubric
-  governs, use [research-rubric.md](../shared/research-rubric.md).
+- **Overall readiness or scoring.** When requested, follow the funder's
+  rubric if supplied. Otherwise use the **Proposal** criteria in
+  [research-rubric.md](../shared/research-rubric.md).
 
 ## Optional cases
 

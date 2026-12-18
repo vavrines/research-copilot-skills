@@ -56,8 +56,10 @@ the findings affect the answer or the user asks for an audit.
   observations from inferences, use [evidence-checker.md](../shared/evidence-checker.md).
 - **Venue fit.** When JCP, JFM or CPC standards matter to the decision,
   use the relevant section of [journal-profiles.md](references/journal-profiles.md).
-- **Readiness.** For an overall publishability assessment or requested
-  scoring, consult [research-rubric.md](../shared/research-rubric.md).
+- **Readiness.** For overall publishability or requested scoring, follow
+  the journal's review form if supplied. Otherwise use the **Manuscript**
+  criteria in [research-rubric.md](../shared/research-rubric.md). For a
+  draft's research potential alone, use the **Idea** criteria.
 - **Style.** When calibrating structure or phrasing in the author's field,
   consult [exemplars.md](references/exemplars.md). Look up the relevant
   passage in a LaTeX source only if the summary is insufficient.

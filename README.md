@@ -93,6 +93,14 @@ Once installed, the skills trigger automatically on requests like:
 - "use research-architect to check whether this combination is necessary"
 - "turn this proposal into a 3-minute leadership briefing"
 
+### Assessing readiness
+
+The [shared rubric](skills/shared/research-rubric.md) distinguishes whether
+an idea is worth testing, a proposal is feasible and worth funding, or a
+manuscript's claims are supported by completed work. Assessments are
+qualitative by default. Scores appear only on request or when a review form
+requires them. A decisive flaw takes precedence over the total.
+
 ### Choosing the scope
 
 Choose the skill by the work requested, even when the same source material
