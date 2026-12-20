@@ -1,0 +1,31 @@
+- id: topic-only
+  prompt: 写一篇简短的中文学术报告，讨论为什么增加采样频率有时仍无法提高频谱的分辨能力。
+  checks:
+    - Delivers self-contained Chinese scholarly prose from the topic alone, without asking for an outline, inventing an experiment or giving a lab protocol.
+    - Explains how observation duration affects separation of nearby frequencies at fixed duration and distinguishes this from changing the Nyquist frequency.
+    - Develops that distinction through a concrete case, physical reasoning or a mathematical relation, with appropriate conditions on the conclusion.
+- id: results-discussion
+  prompt: >-
+    把记录改成中文研究报告中的一段讨论，只给这一段。先训练了基线，再增加了传感器。
+    同一测试集上平均定位误差从 5 m 降到 3 m，但隧道内从 8 m 升到 9 m。
+    原稿说“新增传感器全面改善了定位性能，隧道内的波动源于多径效应”。没有做多径分析。
+  checks:
+    - Returns just one polished Chinese paragraph organized around the contrast between the aggregate and tunnel results, preserving the four values, units and comparison.
+    - Explains why the average cannot establish improvement across environments and avoids treating multipath as established.
+- id: synthesize-sources
+  prompt: >-
+    只根据两条摘录，给中文专题报告写一小节，讨论两项研究对远程办公的结论是否矛盾。
+    [甲] 跟踪一家企业自愿远程办公的员工，半年后人均完成任务数上升。
+    [乙] 对多家企业做横截面调查，远程办公比例较高的团队，新员工上手时间较长。
+    保留来源标记。
+  checks:
+    - Integrates both findings in Chinese with their respective source markers, keeping the populations, study designs and outcome measures distinct.
+    - Explains concretely how the two findings can coexist and why the observations cannot isolate a causal effect. Adds no invented sources, results or unsupported mechanism as fact.
+- id: progress-versus-plan
+  prompt: >-
+    为项目的中文学术进展报告写“现阶段认识”这一节。目标是把海面漂移预测时长延长至 72 小时。
+    目前仅有一条浮标轨迹，前 6 小时用于估算流速偏差，随后 12 小时的位置误差随时间增大。
+    没有未经校正的对照轨迹。请把讨论写充分些。
+  checks:
+    - Provides a Chinese report section that distinguishes the 6-hour calibration, 12-hour prediction and 72-hour objective, without adding results.
+    - Explains why increasing error alone cannot determine whether the correction helped, and develops the limits of extrapolation from one track and a short prediction window.

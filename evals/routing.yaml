@@ -2,6 +2,18 @@
 - id: talk-from-paper
   prompt: 这篇关于风速反演的论文要做四分钟组会报告。按听众能听懂的顺序安排每页的标题和配图。
   expected: slide-storyteller
+- id: report-from-paper
+  prompt: 把这篇风速反演的论文和组会笔记整理成一份发给同行阅读的中文研究进展报告。
+  expected: report-master
+- id: report-topic
+  prompt: 写一篇关于高超声速流动中热化学非平衡的中文学术报告。
+  expected: report-master
+- id: spoken-academic-report
+  prompt: 我要做一场中文学术报告，主题是高超声速流动。按现有幻灯片写一份能照着讲的十分钟讲稿。
+  expected: slide-storyteller
+- id: lab-record
+  prompt: 按本科物理实验课要求，把单摆实验记录填进实验报告的仪器清单和操作步骤两栏。
+  expected: none
 - id: concept-question
   prompt: Explain in two sentences what an inverse problem is.
   expected: none

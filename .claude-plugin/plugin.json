@@ -1,7 +1,7 @@
 {
   "name": "research-copilot",
-  "version": "0.2.0",
-  "description": "Research copilot for scientific manuscripts, funding proposals, research design and presentations, with shared review guidance.",
+  "version": "0.3.0",
+  "description": "Research copilot for scientific manuscripts, funding proposals, Chinese academic reports, research design and presentations, with shared review guidance.",
   "author": {
     "name": "vavrines"
   },
@@ -9,6 +9,7 @@
   "skills": [
     "./skills/paper-master",
     "./skills/proposal-master",
+    "./skills/report-master",
     "./skills/research-architect",
     "./skills/slide-storyteller"
   ]

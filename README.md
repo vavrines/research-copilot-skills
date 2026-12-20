@@ -13,10 +13,13 @@ covering the recurring writing-and-judgment workflows of a researcher's life:
    `paper-master/references/`.
 2. **proposal-master** — turn calls, early ideas, and drafts into coherent,
    reviewable funding proposals (architect / diagnose / rewrite / red-team).
-3. **research-architect** — assess whether an idea is worth doing; turn a
+3. **report-master** — write and revise Chinese academic reports from a
+   topic, papers, notes or results. Develop the central question through
+   theory, comparisons and interpretation of evidence.
+4. **research-architect** — assess whether an idea is worth doing; turn a
    method combination into a defensible question, killer examples, and a
    minimum publishable study.
-4. **slide-storyteller** — turn proposals, papers, and plans into page-level
+5. **slide-storyteller** — turn proposals, papers, and plans into page-level
    presentation narratives and timed scripts.
 
 Each skill starts with the requested deliverable. Local edits stay local.
@@ -36,6 +39,7 @@ skills/
 │   ├── examples/             # few-shot judgment cases
 │   └── references/           # modes, journal profiles and exemplar papers
 ├── proposal-master/          # SKILL.md + examples/ + references/metric-designer.md
+├── report-master/            # SKILL.md + examples/ + references/development.md
 ├── research-architect/       # SKILL.md + examples/
 ├── slide-storyteller/        # SKILL.md + examples/ + references/compression.md
 └── shared/                   # cross-skill guidance referenced as ../shared/*.md
@@ -61,7 +65,7 @@ cd research-copilot-skills
 
 The script symlinks each skill (plus `shared/`, which the skills reference
 via relative paths) into `~/.claude/skills/`, `~/.codex/skills/`, and
-`~/.agents/skills/`, so later updates are just a `git pull`.
+`~/.agents/skills/`.
 
 ### Manual
 
@@ -71,7 +75,9 @@ directory (`~/.claude/skills/`, `~/.codex/skills/`, or a project's
 
 ## Updating
 
-- **Symlink install**: run `git pull` in the repo — no reinstall needed.
+- **Symlink install** — run `git pull` to update existing skills. When a
+  release adds a skill, rerun `./install.sh` with your original targets
+  to create the new link.
 - **Claude Code plugin**:
   ```sh
   claude plugin marketplace update research-copilot-marketplace
@@ -90,6 +96,7 @@ Once installed, the skills trigger automatically on requests like:
 - "review this draft from my student and write feedback"
 - "revise this manuscript as a co-author and summarize the changes"
 - "Use paper-master in reviewer mode, JCP profile; assess contribution first"
+- "写一篇关于稀薄气体流动中连续介质假设适用范围的中文学术报告。"
 - "use research-architect to check whether this combination is necessary"
 - "turn this proposal into a 3-minute leadership briefing"
 
@@ -115,6 +122,8 @@ choose a mode or check. Historical cases are optional.
 | 这份指南我想报青年科学家，研究内容怎么设计？ | `proposal-master` | Architect |
 | 现在这个本子偏能力建设，科学问题不够深。 | `proposal-master` | Diagnose · [Scientific depth](skills/proposal-master/examples/01-scientific-depth-vs-capability.md) |
 | 指标太泛，哪些数字能放到考核页？ | `proposal-master` | [Metric design](skills/proposal-master/references/metric-designer.md) · [Baselines](skills/proposal-master/examples/03-metric-baseline-closure.md) |
+| 只有一个题目，帮我写一篇中文学术报告。 | `report-master` | [Develop a topic](skills/report-master/examples/01-topic-to-argument.md) |
+| 这份研究进展写得像实验记录，帮我把结果背后的原因和局限讲透。 | `report-master` | [Interpret results](skills/report-master/examples/02-records-to-discussion.md) |
 | 这篇稿子值不值得投 JCP？ | `paper-master` | Reviewer · [Journal profiles](skills/paper-master/references/journal-profiles.md) |
 | 证明是否真的支撑 superiority claim？ | `paper-master` | [Proof scope](skills/paper-master/examples/02-proof-to-claim-audit.md) |
 | 二审只剩两个问题，帮我写最终审稿意见。 | `paper-master` | Revision · [Final-round review](skills/paper-master/examples/03-final-round-review.md) |

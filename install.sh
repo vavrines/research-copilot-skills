@@ -3,13 +3,13 @@
 # agent reading ~/.agents/skills). Creates symlinks so updates via
 # `git pull` take effect immediately.
 #
-# The four level-1 skills reference ../shared/*.md via relative paths, so
+# The skills reference ../shared/*.md via relative paths, so
 # "shared" is symlinked alongside them into each target directory.
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILLS_DIR="$REPO_DIR/skills"
-SKILLS=(paper-master proposal-master research-architect slide-storyteller shared)
+SKILLS=(paper-master proposal-master report-master research-architect slide-storyteller shared)
 
 for s in "${SKILLS[@]}"; do
   if [[ ! -d "$SKILLS_DIR/$s" ]]; then
